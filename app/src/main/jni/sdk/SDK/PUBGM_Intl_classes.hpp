@@ -1,0 +1,38 @@
+#pragma once
+
+                                                                                           
+
+namespace SDK
+{
+                                                           
+         
+                                                           
+
+                         
+                           
+class UStatManager : public UObject
+{
+public:
+	unsigned char UnknownData00[0x1E0];                                
+
+	static UClass* StaticClass() {
+        static UClass *pStaticClass = nullptr;
+        if (!pStaticClass)
+            pStaticClass = UObject::FindClass("Class Intl.StatManager");
+		return pStaticClass;
+	}
+
+
+	void ReportUAStatsEvent(TArray<struct FString> InReportChannels, const struct FString& InEventName, TMap<struct FString, struct FString> InParams, bool InIsRealTime);
+	void ReportRevenueWithChannel(int InPurchaseEventType, const struct FString& InCurrencyCode, const struct FString& InExpense, TMap<struct FString, struct FString> InParams, const struct FString& InExtraJson, const struct FString& InChannel);
+	void ReportRevenue(int InPurchaseEventType, const struct FString& InCurrencyCode, const struct FString& InExpense, TMap<struct FString, struct FString> InParams, const struct FString& InExtraJson);
+	void ReportPurchase(int InPurchaseEventType, const struct FString& InCurrencyCode, const struct FString& InExpense, bool isRealTime);
+	void ReportEventWithString(int EventType, const struct FString& _eventBody, bool isRealTime);
+	void ReportEventWithParam(int EventType, TMap<struct FString, struct FString> _params, bool isRealTime);
+	void ReportEventWithNoParam(int EventType, bool isRealTime);
+	static class UStatManager* GetInstance();
+};
+
+
+}
+

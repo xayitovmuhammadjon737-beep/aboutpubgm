@@ -1,0 +1,36 @@
+package com.pubgm;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+// Импортируем наш анти-краш (проверь соответствие пакета ниже)
+import com.kuroyama.nino.AntiCrash;
+
+public class MainActivity extends Activity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        try {
+            // ШАГ 0: Запускаем анти-краш ПЕРВЫМ
+            // Это инициализирует перехват сигналов ядра в main.cpp
+            AntiCrash.init();
+            Log.i("ANTI_CRASH", "Anti-Crash protection enabled!");
+
+            // 1. Копируем оригинальные файлы
+            BypassLoader.copyAssetsToFiles(this, "libUE4_orig.so");
+            BypassLoader.copyAssetsToFiles(this, "libanogs_orig.so");
+            BypassLoader.copyAssetsToFiles(this, "libNetVerify_orig.so");
+            BypassLoader.copyAssetsToFiles(this, "libTData_orig.so");
+
+            // 2. Запускаем нативный байпас
+            BypassLoader.start(this);
+            
+            Log.i("BYPASS", "Bypass successfully initialized!");
+            
+        } catch (Exception e) {
+            Log.e("BYPASS", "Error during initialization: " + e.getMessage());
+        }
+    }
+}

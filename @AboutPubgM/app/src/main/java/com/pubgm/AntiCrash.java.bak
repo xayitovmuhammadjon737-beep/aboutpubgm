@@ -1,0 +1,19 @@
+package com.pubgm;
+
+import android.util.Log;
+
+public class AntiCrash {
+    static {
+        // Заменяем "название_твоей_либы" на имя, 
+        // которое указано в CMakeLists.txt в project(Bypass)
+        try {
+            System.loadLibrary("Bypass"); 
+            Log.i("AntiCrash_Java", "Native library loaded successfully.");
+        } catch (UnsatisfiedLinkError e) {
+            Log.e("AntiCrash_Java", "Library not found! Check CMakeLists.txt");
+        }
+    }
+
+    // Этот метод связывается с Java_com_kuroyama_nino_AntiCrash_init в main.cpp
+    public static native void init();
+}
