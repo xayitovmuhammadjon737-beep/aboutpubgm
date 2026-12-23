@@ -33,7 +33,13 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    ndkVersion '21.0.6113669'
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jni/libs', 'src/main/libs']
+        }
+    }
+
+    ndkVersion '21.0.6113669' 
 }
 
 dependencies {
