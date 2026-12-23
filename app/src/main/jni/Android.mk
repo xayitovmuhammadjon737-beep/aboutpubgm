@@ -25,7 +25,7 @@ LOCAL_EXPORT_C_INCLUDES := $(LOCAL_PATH)/core/login/curl/openssl-android-arm64-v
 include $(PREBUILT_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := ezpasta
+LOCAL_MODULE := Bypass
 
 LOCAL_CFLAGS   := -O3 -fvisibility=hidden -ffunction-sections -fdata-sections -w
 LOCAL_CPPFLAGS := -O3 -std=c++17 -fvisibility=hidden -ffunction-sections -fdata-sections -w -fexceptions -frtti -D__forceinline=inline -fms-extensions -DCURL_STATICLIB
