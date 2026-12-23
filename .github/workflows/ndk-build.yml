@@ -18,7 +18,7 @@ jobs:
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
         with:
-          ndk-version: r25c
+          ndk-version: r21e
           add-to-path: true
 
       - name: Build native lib with ndk-build
@@ -35,7 +35,6 @@ jobs:
           cd $SDK_DIR/cmdline-tools
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O tools.zip
           unzip -q tools.zip
-          # unzip natijasida 'cmdline-tools' papkasi ochiladi — uni 'latest' ga ko'chiramiz
           mv cmdline-tools latest
           rm tools.zip
           echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
@@ -47,12 +46,12 @@ jobs:
         run: |
           set -e
           yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager "platform-tools" "platforms;android-29" "build-tools;29.0.2"
 
-      - name: Setup Gradle
+      - name: Setup Gradle 7.0.2
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.5'
+          gradle-version: '7.0.2'
 
       - name: Build APK
         run: gradle assembleRelease --no-daemon
